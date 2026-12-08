@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation - Anish &amp; Angel</title>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================
+       RESET & BASE STYLES
+       ========================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background-color: #06162b;
+      color: #0a2240;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================
+       PAGE 1: COVER PAGE (VISIBLE ON LOAD)
+       ========================================= */
+    #cover-page {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #11325c 0%, #0a2240 65%, #06162b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      overflow-x: hidden;
+      box-shadow: 0 0 45px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #cover-page.hidden-page {
+      display: none;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: twinkle 3.5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.3); }
+    }
+
+    /* Cream Textured Cover Card with Subtle Navy & Gold Accents */
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background-color: #fbf9f5;
+      background-image: radial-gradient(rgba(10, 34, 64, 0.03) 1px, transparent 0);
+      background-size: 16px 16px;
+      border: 1px solid rgba(201, 151, 59, 0.35);
+      border-radius: 18px;
+      padding: 2.75rem 1.75rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 0 6px #fbf9f5, inset 0 0 0 7px rgba(10, 34, 64, 0.12);
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .cover-floral-tl,
+    .cover-floral-br {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.92;
+      z-index: 0;
+    }
+
+    .cover-floral-tl {
+      top: -10px;
+      left: -10px;
+    }
+
+    .cover-floral-br {
+      bottom: -10px;
+      right: -10px;
+      transform: rotate(180deg);
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .save-the-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: #0a2240;
+      margin-bottom: 1.15rem;
+    }
+
+    .heart-emblem {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1.35rem;
+      border-radius: 50%;
+      background-color: #0a2240;
+      border: 2px solid #c9973b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(10, 34, 64, 0.25);
+    }
+
+    .heart-emblem svg {
+      width: 26px;
+      height: 26px;
+      fill: #ffffff;
+    }
+
+    .cover-names {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #0a2240;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .cover-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #c9973b;
+      display: block;
+      margin: 0.1rem 0;
+    }
+
+    .cover-divider {
+      width: 70px;
+      height: 1px;
+      background-color: rgba(201, 151, 59, 0.6);
+      margin: 1.15rem auto;
+    }
+
+    .cover-date {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #0a2240;
+      margin-bottom: 0.9rem;
+    }
+
+    .cover-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      color: #475569;
+      line-height: 1.45;
+      margin-bottom: 1.65rem;
+      padding: 0 0.25rem;
+    }
+
+    .cover-verse-ref {
+      display: block;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: #0a2240;
+      margin-top: 0.25rem;
+    }
+
+    .open-btn {
+      display: inline-block;
+      background-color: #0a2240;
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.85rem 2.75rem;
+      border: 1px solid #c9973b;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(10, 34, 64, 0.3);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .open-btn:hover,
+    .open-btn:active {
+      background-color: #143866;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       PAGE 2: SCROLLABLE INVITATION
+       ========================================= */
+    #invitation-page {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #f7f5f0;
+      color: #0a2240;
+      background-image:
+        radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.7) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='600' viewBox='0 0 400 600' opacity='0.045'%3E%3Cg fill='none' stroke='%230a2240' stroke-width='1.5'%3E%3Cpath d='M200 40 L200 90 M185 60 L215 60'/%3E%3Cpath d='M160 140 L200 90 L240 140 Z'/%3E%3Crect x='150' y='140' width='100' height='360'/%3E%3Cpath d='M175 240 A25 25 0 0 1 225 240 L225 330 L175 330 Z'/%3E%3Cpath d='M100 220 L150 180 L150 500 L100 500 Z'/%3E%3Cpath d='M300 220 L250 180 L250 500 L300 500 Z'/%3E%3Cpath d='M115 280 A12 12 0 0 1 139 280 L139 340 L115 340 Z'/%3E%3Cpath d='M261 280 A12 12 0 0 1 285 280 L285 340 L261 340 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: cover;
+      padding: 2rem 1rem 3rem;
+      overflow-x: hidden;
+      box-shadow: 0 0 45px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    #invitation-page.active-page {
+      display: block;
+      opacity: 1;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Top Ornamental Divider & Holy Matrimony */
+    .top-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .ornamental-divider {
+      width: 120px;
+      height: 18px;
+      margin: 0 auto 0.85rem;
+      display: block;
+      opacity: 0.7;
+    }
+
+    .holy-matrimony-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #0a2240;
+    }
+
+    /* Navy Envelope & Polaroids */
+    .envelope-section {
+      position: relative;
+      width: 300px;
+      height: 290px;
+      margin: 20px auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .envelope-back {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 145px;
+      background-color: #061630;
+      border-radius: 6px 6px 12px 12px;
+      box-shadow: 0 16px 32px rgba(6, 22, 48, 0.35);
+      z-index: 1;
+    }
+
+    .polaroid {
+      position: absolute;
+      background: #ffffff;
+      padding: 7px 7px 20px 7px;
+      border-radius: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+    }
+
+    .polaroid-left {
+      left: 28px;
+      top: 0px;
+      width: 145px;
+      transform: rotate(-7deg);
+      z-index: 2;
+    }
+
+    .polaroid-right {
+      right: 26px;
+      top: 36px;
+      width: 148px;
+      transform: rotate(8deg);
+      z-index: 3;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 2px;
+      display: block;
+      background-color: #e2e8f0;
+    }
+
+    .envelope-front {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 145px;
+      background-color: #091e3e;
+      border-radius: 0 0 12px 12px;
+      z-index: 4;
+      overflow: hidden;
+      clip-path: polygon(0 0, 50% 45%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .envelope-flap-left {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to bottom right, #0d2852, transparent 70%);
+      clip-path: polygon(0 0, 100% 52%, 0 100%);
+    }
+
+    .envelope-flap-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(to bottom left, #0d2852, transparent 70%);
+      clip-path: polygon(100% 0, 0 52%, 100% 100%);
+    }
+
+    .wax-seal {
+      position: absolute;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    .wax-seal svg {
+      width: 48px;
+      height: 48px;
+      display: block;
+    }
+
+    .env-floral-left,
+    .env-floral-right {
+      position: absolute;
+      width: 115px;
+      height: 165px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .env-floral-left {
+      bottom: 18px;
+      left: -18px;
+    }
+
+    .env-floral-right {
+      bottom: 6px;
+      right: -18px;
+      transform: scaleX(-1);
+    }
+
+    /* Couple Banner with Subtle & Watermark */
+    .couple-banner {
+      position: relative;
+      text-align: center;
+      margin: 1.5rem 0 2.25rem;
+      padding: 0.5rem 0;
+    }
+
+    .couple-banner-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Great Vibes', cursive;
+      font-size: 5.5rem;
+      color: rgba(10, 34, 64, 0.08);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .couple-banner-title {
+      position: relative;
+      z-index: 1;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: #0a2240;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    /* =========================================
+       NAVY CARDS (WEDDING CEREMONY & RECEPTION)
+       ========================================= */
+    .navy-card {
+      position: relative;
+      width: 100%;
+      background-color: #0a2240;
+      border-radius: 16px;
+      padding: 2.25rem 1.35rem 2.25rem;
+      margin-bottom: 1.75rem;
+      color: #f8f5f0;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(7, 33, 70, 0.28);
+      overflow: hidden;
+    }
+
+    .card-floral-left,
+    .card-floral-right {
+      position: absolute;
+      width: 90px;
+      height: 135px;
+      pointer-events: none;
+      opacity: 0.88;
+      z-index: 0;
+    }
+
+    .card-floral-left {
+      top: 35%;
+      left: -22px;
+    }
+
+    .card-floral-right {
+      bottom: 8px;
+      right: -22px;
+      transform: scaleX(-1);
+    }
+
+    .navy-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 1.35rem;
+    }
+
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .parent-block {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: #e2e8f0;
+    }
+
+    .parent-prefix {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 0.2rem;
+    }
+
+    .parent-names {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .parent-place {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 0.15rem;
+    }
+
+    .ceremony-invite-text {
+      font-size: 0.98rem;
+      font-style: italic;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-bottom: 1.5rem;
+      padding: 0 0.25rem;
+    }
+
+    .ceremony-couple-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 0.2rem;
+    }
+
+    .ceremony-couple-work {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+    }
+
+    .ceremony-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: #9cc0eb;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .ceremony-venue-label {
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-top: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .ceremony-venue-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1.15rem;
+    }
+
+    .datetime-top {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 0.6rem;
+    }
+
+    .date-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .day-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 400;
+      line-height: 1;
+      color: #ffffff;
+    }
+
+    .date-divider {
+      width: 1px;
+      height: 44px;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .month-year {
+      text-align: left;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    /* Reception & Calendar Specifics */
+    .reception-subtitle {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      margin-bottom: 0.4rem;
+    }
+
+    .reception-venue-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 1.15rem;
+    }
+
+    .countdown-label {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      margin-top: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .countdown-timer {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .calendar-card {
+      background-color: #f3ede2;
+      border-radius: 14px;
+      padding: 1.35rem 1rem 1.5rem;
+      margin: 0 auto 1.35rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      max-width: 320px;
+      color: #0a2240;
+    }
+
+    .calendar-script-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.85rem;
+      font-weight: 400;
+      color: #0a2240;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.25rem;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1.5px solid #0a2240;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+    }
+
+    .cal-day {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #0a2240;
+      position: relative;
+    }
+
+    .cal-day-heart {
+      position: relative;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .cal-day-heart svg {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      z-index: 0;
+    }
+
+    .cal-day-heart span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .add-to-calendar-link {
+      display: inline-block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================
+       WEDDING RECEPTION VENUE (MAP)
+       ========================================= */
+    .venue-section {
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-heading-dark {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0a2240;
+      margin-bottom: 0.35rem;
+    }
+
+    .venue-subtext {
+      font-size: 1.05rem;
+      color: #475569;
+      margin-bottom: 1rem;
+    }
+
+    .map-wrapper {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(10, 34, 64, 0.14);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 0.85rem;
+      background-color: #e2e8f0;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .map-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #0a2240;
+      text-decoration: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 50px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 2px 8px rgba(10, 34, 64, 0.06);
+    }
+
+    /* =========================================
+       GUESTBOOK SECTION
+       ========================================= */
+    .guestbook-card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 1.75rem 1.35rem;
+      box-shadow: 0 10px 30px rgba(10, 34, 64, 0.1);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 2.25rem;
+      text-align: center;
+    }
+
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .gb-input,
+    .gb-textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: #0a2240;
+      background-color: #fbf9f5;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .gb-input:focus,
+    .gb-textarea:focus {
+      border-color: #0a2240;
+    }
+
+    .gb-textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .gb-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .magic-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #f1f5f9;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .send-wishes-btn {
+      flex: 1;
+      height: 46px;
+      background-color: #0a2240;
+      color: #ffffff;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(10, 34, 64, 0.25);
+    }
+
+    .wishes-list {
+      margin-top: 1.25rem;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .wish-item {
+      background-color: #fbf9f5;
+      border-left: 3px solid #0a2240;
+      padding: 0.75rem 0.9rem;
+      border-radius: 8px;
+    }
+
+    .wish-author {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0a2240;
+      margin-bottom: 0.2rem;
+    }
+
+    .wish-text {
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* =========================================
+       FOOTER
+       ========================================= */
+    .invitation-footer {
+      text-align: center;
+      padding: 0.5rem 1rem 1.5rem;
+    }
+
+    .compliments-block {
+      margin-bottom: 1.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .compliments-label {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #c9973b;
+      margin-bottom: 0.4rem;
+    }
+
+    .compliments-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #0a2240;
+      line-height: 1.5;
+    }
+
+    .footer-floral {
+      width: 110px;
+      height: 55px;
+      margin: 0 auto 0.75rem;
+      display: block;
+    }
+
+    .footer-message {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #0a2240;
+      line-height: 1.5;
+    }
+
+    /* =========================================
+       CELEBRATION SPARKLE & PETAL CANVAS
+       ========================================= */
+    #celebration-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    #cover-page.fade-out {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================
+       PAGE 1: COVER PAGE
+       ========================================= -->
+  <section id="cover-page" aria-label="Wedding Invitation Cover">
+    <div class="sparkle" style="top: 12%; left: 18%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 22%; right: 15%; animation-delay: 0.8s;"></div>
+    <div class="sparkle" style="bottom: 18%; left: 14%; animation-delay: 1.5s;"></div>
+    <div class="sparkle" style="bottom: 12%; right: 20%; animation-delay: 2.2s;"></div>
+
+    <div class="cover-card">
+      <!-- Top-Left Blue Hydrangea Floral -->
+      <svg class="cover-floral-tl" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="30" cy="70" rx="10" ry="18" transform="rotate(-35 30 70)" fill="#7d94a3" opacity="0.65"/>
+        <ellipse cx="68" cy="28" rx="10" ry="18" transform="rotate(45 68 28)" fill="#647c8c" opacity="0.7"/>
+        <circle cx="38" cy="38" r="20" fill="#3a669c" opacity="0.9"/>
+        <circle cx="54" cy="28" r="14" fill="#4f7eb8" opacity="0.9"/>
+        <circle cx="28" cy="54" r="15" fill="#6896cf" opacity="0.9"/>
+        <circle cx="35" cy="35" r="4.5" fill="#9cc0eb"/>
+        <circle cx="48" cy="42" r="4" fill="#b4d0f2"/>
+        <circle cx="24" cy="26" r="3" fill="#ffffff" opacity="0.9"/>
+      </svg>
+
+      <!-- Bottom-Right Blue Hydrangea Floral -->
+      <svg class="cover-floral-br" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <ellipse cx="30" cy="70" rx="10" ry="18" transform="rotate(-35 30 70)" fill="#7d94a3" opacity="0.65"/>
+        <ellipse cx="68" cy="28" rx="10" ry="18" transform="rotate(45 68 28)" fill="#647c8c" opacity="0.7"/>
+        <circle cx="38" cy="38" r="20" fill="#3a669c" opacity="0.9"/>
+        <circle cx="54" cy="28" r="14" fill="#4f7eb8" opacity="0.9"/>
+        <circle cx="28" cy="54" r="15" fill="#6896cf" opacity="0.9"/>
+        <circle cx="35" cy="35" r="4.5" fill="#9cc0eb"/>
+        <circle cx="48" cy="42" r="4" fill="#b4d0f2"/>
+        <circle cx="24" cy="26" r="3" fill="#ffffff" opacity="0.9"/>
+      </svg>
+
+      <div class="cover-content">
+        <p class="save-the-date">SAVE THE DATE</p>
+
+        <div class="heart-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <h1 class="cover-names">
+          ANISH
+          <span class="cover-amp">&amp;</span>
+          ANGEL
+        </h1>
+
+        <div class="cover-divider" aria-hidden="true"></div>
+
+        <p class="cover-date">30 . 12 . 2026</p>
+
+        <button type="button" id="open-invitation-btn" class="open-btn">Open</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================
+       PAGE 2: SCROLLABLE INVITATION
+       ========================================= -->
+  <main id="invitation-page" aria-label="Wedding Invitation Details">
+    <div class="page-container">
+      <!-- 1. Top Ornamental Divider, Bible Verse & Holy Matrimony -->
+      <header class="top-header">
+        <svg class="ornamental-divider" viewBox="0 0 120 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M10 9 H48 M72 9 H110" stroke="#94a3b8" stroke-width="1"/>
+          <path d="M60 3 C63 6, 63 12, 60 15 C57 12, 57 6, 60 3 Z" fill="#94a3b8"/>
+          <circle cx="52" cy="9" r="1.5" fill="#94a3b8"/>
+          <circle cx="68" cy="9" r="1.5" fill="#94a3b8"/>
+        </svg>
+        <p class="cover-verse" style="margin-bottom: 1.15rem; color: #1e293b;">
+          &ldquo;He does great things which cannot comprehend.&rdquo;
+          <span class="cover-verse-ref">&mdash; Job 37:5</span>
+        </p>
+        <h2 class="holy-matrimony-title">HOLY MATRIMONY</h2>
+      </header>
+
+      <!-- 2. Navy Envelope with Gold Wax Seal & Polaroids Tucked Inside -->
+      <section class="envelope-section" aria-label="Couple Photos">
+        <div class="envelope-back" aria-hidden="true"></div>
+
+        <!-- Flanking Watercolor-Style Blue Hydrangea Florals -->
+        <svg class="env-floral-left" viewBox="0 0 130 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="hydrangeaDeep" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#3a6aa8"/>
+              <stop offset="65%" stop-color="#1e4478"/>
+              <stop offset="100%" stop-color="#132c52"/>
+            </radialGradient>
+            <radialGradient id="hydrangeaMid" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#7ba8dc"/>
+              <stop offset="60%" stop-color="#4576b5"/>
+              <stop offset="100%" stop-color="#274e85"/>
+            </radialGradient>
+            <radialGradient id="hydrangeaLight" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#b4d2f4"/>
+              <stop offset="60%" stop-color="#6b9bd2"/>
+              <stop offset="100%" stop-color="#3b68a1"/>
+            </radialGradient>
+            <linearGradient id="sageLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#87a19e"/>
+              <stop offset="100%" stop-color="#486163"/>
+            </linearGradient>
+          </defs>
+          <path d="M55 155 C35 125, 22 85, 32 45" stroke="#4c6466" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="26" cy="68" rx="8" ry="15" transform="rotate(-35 26 68)" fill="url(#sageLeaf)" opacity="0.88"/>
+          <ellipse cx="42" cy="52" rx="7" ry="14" transform="rotate(20 42 52)" fill="url(#sageLeaf)" opacity="0.85"/>
+          <ellipse cx="24" cy="105" rx="9" ry="17" transform="rotate(-48 24 105)" fill="url(#sageLeaf)" opacity="0.9"/>
+          <ellipse cx="38" cy="134" rx="10" ry="18" transform="rotate(-25 38 134)" fill="url(#sageLeaf)" opacity="0.85"/>
+          <ellipse cx="75" cy="148" rx="9" ry="16" transform="rotate(35 75 148)" fill="url(#sageLeaf)" opacity="0.8"/>
+
+          <g opacity="0.95">
+            <circle cx="58" cy="112" r="14" fill="url(#hydrangeaDeep)"/>
+            <circle cx="44" cy="102" r="13" fill="url(#hydrangeaDeep)"/>
+            <circle cx="70" cy="100" r="13" fill="url(#hydrangeaDeep)"/>
+            <circle cx="56" cy="90" r="14" fill="url(#hydrangeaMid)"/>
+          </g>
+
+          <g transform="translate(46, 86)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#e6effa"/>
+          </g>
+          <g transform="translate(66, 94) scale(0.95)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaDeep)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <circle cx="0" cy="0" r="2" fill="#d4e6fa"/>
+          </g>
+          <g transform="translate(52, 110) scale(1.05)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.9"/>
+          </g>
+          <g transform="translate(36, 94) scale(0.85)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaDeep)"/>
+            <circle cx="0" cy="0" r="2" fill="#e6effa"/>
+          </g>
+
+          <g transform="translate(32, 68)">
+            <circle cx="0" cy="-4.5" r="3.8" fill="#fbf9f5"/>
+            <circle cx="4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="0" cy="0" r="2.2" fill="#d9ad4c"/>
+          </g>
+          <g transform="translate(68, 72) scale(0.85)">
+            <circle cx="0" cy="-4.5" r="3.8" fill="#fbf9f5"/>
+            <circle cx="4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="0" cy="0" r="2.2" fill="#d9ad4c"/>
+          </g>
+          <circle cx="22" cy="48" r="3" fill="#2c5385"/>
+          <circle cx="30" cy="36" r="2.5" fill="#4576b5"/>
+          <circle cx="46" cy="40" r="2.5" fill="#2c5385"/>
+        </svg>
+
+        <svg class="env-floral-right" viewBox="0 0 130 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M55 155 C35 125, 22 85, 32 45" stroke="#4c6466" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="26" cy="68" rx="8" ry="15" transform="rotate(-35 26 68)" fill="url(#sageLeaf)" opacity="0.88"/>
+          <ellipse cx="42" cy="52" rx="7" ry="14" transform="rotate(20 42 52)" fill="url(#sageLeaf)" opacity="0.85"/>
+          <ellipse cx="24" cy="105" rx="9" ry="17" transform="rotate(-48 24 105)" fill="url(#sageLeaf)" opacity="0.9"/>
+          <ellipse cx="38" cy="134" rx="10" ry="18" transform="rotate(-25 38 134)" fill="url(#sageLeaf)" opacity="0.85"/>
+          <ellipse cx="75" cy="148" rx="9" ry="16" transform="rotate(35 75 148)" fill="url(#sageLeaf)" opacity="0.8"/>
+
+          <g opacity="0.95">
+            <circle cx="58" cy="112" r="14" fill="url(#hydrangeaDeep)"/>
+            <circle cx="44" cy="102" r="13" fill="url(#hydrangeaDeep)"/>
+            <circle cx="70" cy="100" r="13" fill="url(#hydrangeaDeep)"/>
+            <circle cx="56" cy="90" r="14" fill="url(#hydrangeaMid)"/>
+          </g>
+
+          <g transform="translate(46, 86)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#e6effa"/>
+          </g>
+          <g transform="translate(66, 94) scale(0.95)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaDeep)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <circle cx="0" cy="0" r="2" fill="#d4e6fa"/>
+          </g>
+          <g transform="translate(52, 110) scale(1.05)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#ffffff" opacity="0.9"/>
+          </g>
+          <g transform="translate(36, 94) scale(0.85)">
+            <ellipse cx="0" cy="-7" rx="5.5" ry="7" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="0" cy="7" rx="5.5" ry="7" fill="url(#hydrangeaMid)"/>
+            <ellipse cx="-7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaLight)"/>
+            <ellipse cx="7" cy="0" rx="7" ry="5.5" fill="url(#hydrangeaDeep)"/>
+            <circle cx="0" cy="0" r="2" fill="#e6effa"/>
+          </g>
+
+          <g transform="translate(32, 68)">
+            <circle cx="0" cy="-4.5" r="3.8" fill="#fbf9f5"/>
+            <circle cx="4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="0" cy="0" r="2.2" fill="#d9ad4c"/>
+          </g>
+          <g transform="translate(68, 72) scale(0.85)">
+            <circle cx="0" cy="-4.5" r="3.8" fill="#fbf9f5"/>
+            <circle cx="4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-2.7" cy="3.6" r="3.8" fill="#f3efe6"/>
+            <circle cx="-4.3" cy="-1.4" r="3.8" fill="#fbf9f5"/>
+            <circle cx="0" cy="0" r="2.2" fill="#d9ad4c"/>
+          </g>
+          <circle cx="22" cy="48" r="3" fill="#2c5385"/>
+          <circle cx="30" cy="36" r="2.5" fill="#4576b5"/>
+          <circle cx="46" cy="40" r="2.5" fill="#2c5385"/>
+        </svg>
+
+        <!-- Tilted Polaroid Photos Tucked Inside Envelope -->
+        <div class="polaroid polaroid-left">
+          <img
+            src="https://i.ibb.co/Q3Vs7BkL/Whats-App-Image-2026-12-08-at-9-30-36-AM.jpg"
+            alt="Anish and Angel"
+            loading="lazy"
+          />
+        </div>
+        <div class="polaroid polaroid-right">
+          <img
+            src="https://i.ibb.co/chKR3p83/IMG-20261208-WA0002.jpg"
+            alt="Anish and Angel Portrait"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="envelope-front" aria-hidden="true">
+          <div class="envelope-flap-left"></div>
+          <div class="envelope-flap-right"></div>
+        </div>
+
+        <!-- 3D Antique Gold Wax Seal (Double-Lined Heart) -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="waxGoldOuter" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#f0cb75"/>
+                <stop offset="50%" stop-color="#c9973b"/>
+                <stop offset="100%" stop-color="#7d5614"/>
+              </radialGradient>
+              <radialGradient id="waxGoldInner" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#dfaf52"/>
+                <stop offset="65%" stop-color="#b5832a"/>
+                <stop offset="100%" stop-color="#875d16"/>
+              </radialGradient>
+            </defs>
+            <path d="M32 3 C41 2.5, 49 5, 55 11 C60.5 17, 62 25, 61 33 C60 42, 57 50, 50 56 C43 61.5, 34 62.5, 25 60.5 C16 58.5, 8 53, 5 44 C2 35, 3 25, 7.5 16.5 C12 8.5, 22 3.5, 32 3 Z" fill="url(#waxGoldOuter)"/>
+            <circle cx="32" cy="32" r="21" fill="url(#waxGoldInner)" stroke="#f5d78c" stroke-width="1.4" opacity="0.9"/>
+            <circle cx="32" cy="32" r="20.5" fill="none" stroke="#6b480e" stroke-width="1" opacity="0.55"/>
+            <path d="M32 45 C32 45, 20 36.5, 20 27.5 C20 23.2, 23.5 20.5, 27.2 20.5 C29.6 20.5, 31.2 21.8, 32 23.4 C32.8 21.8, 34.4 20.5, 36.8 20.5 C40.5 20.5, 44 23.2, 44 27.5 C44 36.5, 32 45, 32 45 Z" fill="none" stroke="#6e4a10" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 41.2 C32 41.2, 23 34.5, 23 27.8 C23 25, 25.2 23.2, 27.6 23.2 C29.5 23.2, 31 24.4, 32 25.8 C33 24.4, 34.5 23.2, 36.4 23.2 C38.8 23.2, 41 25, 41 27.8 C41 34.5, 32 41.2, 32 41.2 Z" fill="none" stroke="#f2cf7e" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Couple Banner -->
+      <div class="couple-banner">
+        <span class="couple-banner-watermark" aria-hidden="true">&amp;</span>
+        <h2 class="couple-banner-title">
+          ANISH<br />ANGEL
+        </h2>
+      </div>
+
+      <!-- 3. Wedding Ceremony Card -->
+      <section class="navy-card" aria-label="Wedding Ceremony">
+        <svg class="card-floral-left" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="48" cy="88" r="18" fill="#3a669c" opacity="0.88"/>
+          <circle cx="38" cy="72" r="15" fill="#4f7eb8" opacity="0.88"/>
+          <circle cx="56" cy="68" r="14" fill="#6896cf" opacity="0.88"/>
+          <circle cx="42" cy="82" r="4.5" fill="#9cc0eb"/>
+        </svg>
+        <svg class="card-floral-right" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="48" cy="88" r="18" fill="#3a669c" opacity="0.88"/>
+          <circle cx="38" cy="72" r="15" fill="#4f7eb8" opacity="0.88"/>
+          <circle cx="56" cy="68" r="14" fill="#6896cf" opacity="0.88"/>
+          <circle cx="42" cy="82" r="4.5" fill="#9cc0eb"/>
+        </svg>
+
+        <div class="navy-card-inner">
+          <h3 class="card-heading">WEDDING CEREMONY</h3>
+
+          <div class="parents-grid">
+            <div class="parent-block">
+              <p class="parent-prefix">Mr. &amp; Mrs.</p>
+              <p class="parent-names">A Rajendran</p>
+              <p class="parent-names">Ramola Rajendran</p>
+              <p class="parent-place">Poonga Nagar, Vallioor</p>
+            </div>
+            <div class="parent-block">
+              <p class="parent-prefix">Mr. &amp; Mrs.</p>
+              <p class="parent-names">Philip Alwin</p>
+              <p class="parent-names">Catherin Alwin</p>
+              <p class="parent-place">Kadetty, Kanyakumari</p>
+            </div>
+          </div>
+
+          <p class="ceremony-invite-text">
+            With the abundant grace of Almighty God, we cordially solicit your gracious presence and blessings with your family on the joyous occasion of our beloved son
+          </p>
+
+          <p class="ceremony-couple-name">Anish R</p>
+          <p class="ceremony-couple-work">(INDIAN BANK, NAGAPATTINAM)</p>
+
+          <p class="ceremony-amp">&amp;</p>
+
+          <p class="ceremony-couple-name">Angelin Lincy P</p>
+          <p class="ceremony-couple-work">(STATE BANK OF INDIA, THANJAVUR)</p>
+
+          <p class="ceremony-venue-label">Wedding ceremony</p>
+          <p class="ceremony-venue-name">Venue: C.S.I Church, Katetty</p>
+
+          <div class="datetime-top">
+            <span>AT 10:00 AM</span>
+            <span>WEDNESDAY</span>
+          </div>
+
+          <div class="date-box">
+            <div class="day-num">30</div>
+            <div class="date-divider" aria-hidden="true"></div>
+            <div class="month-year">
+              <div>DECEMBER</div>
+              <div>2026</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Reception & Calendar Card -->
+      <section class="navy-card" aria-label="Reception and Calendar">
+        <svg class="card-floral-left" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="48" cy="88" r="18" fill="#3a669c" opacity="0.88"/>
+          <circle cx="38" cy="72" r="15" fill="#4f7eb8" opacity="0.88"/>
+          <circle cx="56" cy="68" r="14" fill="#6896cf" opacity="0.88"/>
+          <circle cx="42" cy="82" r="4.5" fill="#9cc0eb"/>
+        </svg>
+        <svg class="card-floral-right" viewBox="0 0 110 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="48" cy="88" r="18" fill="#3a669c" opacity="0.88"/>
+          <circle cx="38" cy="72" r="15" fill="#4f7eb8" opacity="0.88"/>
+          <circle cx="56" cy="68" r="14" fill="#6896cf" opacity="0.88"/>
+          <circle cx="42" cy="82" r="4.5" fill="#9cc0eb"/>
+        </svg>
+
+        <div class="navy-card-inner">
+          <h3 class="card-heading">RECEPTION</h3>
+          <p class="reception-subtitle">THE RECEPTION WILL TAKE PLACE AT:</p>
+          <p class="reception-venue-text">MS Mahal, Valliyur</p>
+
+          <div class="datetime-top">
+            <span>6:30 PM</span>
+            <span>WEDNESDAY</span>
+          </div>
+
+          <div class="date-box">
+            <div class="day-num">30</div>
+            <div class="date-divider" aria-hidden="true"></div>
+            <div class="month-year">
+              <div>DECEMBER</div>
+              <div>2026</div>
+            </div>
+          </div>
+
+          <p class="countdown-label">Countdown</p>
+          <p id="reception-countdown" class="countdown-timer">Loading countdown...</p>
+
+          <!-- Warm Cream December 2026 Calendar -->
+          <div class="calendar-card" aria-label="December 2026 Calendar">
+            <h4 class="calendar-script-heading">December 2026</h4>
+
+            <div class="calendar-weekdays">
+              <div>Mo</div>
+              <div>Tu</div>
+              <div>We</div>
+              <div>Th</div>
+              <div>Fr</div>
+              <div>Sa</div>
+              <div>Su</div>
+            </div>
+
+            <div class="calendar-days">
+              <div class="cal-day"></div>
+              <div class="cal-day">1</div>
+              <div class="cal-day">2</div>
+              <div class="cal-day">3</div>
+              <div class="cal-day">4</div>
+              <div class="cal-day">5</div>
+              <div class="cal-day">6</div>
+
+              <div class="cal-day">7</div>
+              <div class="cal-day">8</div>
+              <div class="cal-day">9</div>
+              <div class="cal-day">10</div>
+              <div class="cal-day">11</div>
+              <div class="cal-day">12</div>
+              <div class="cal-day">13</div>
+
+              <div class="cal-day">14</div>
+              <div class="cal-day">15</div>
+              <div class="cal-day">16</div>
+              <div class="cal-day">17</div>
+              <div class="cal-day">18</div>
+              <div class="cal-day">19</div>
+              <div class="cal-day">20</div>
+
+              <div class="cal-day">21</div>
+              <div class="cal-day">22</div>
+              <div class="cal-day">23</div>
+              <div class="cal-day">24</div>
+              <div class="cal-day">25</div>
+              <div class="cal-day">26</div>
+              <div class="cal-day">27</div>
+
+              <div class="cal-day">28</div>
+              <div class="cal-day">29</div>
+              <div class="cal-day cal-day-heart" title="Wedding Day - Dec 30, 2026">
+                <svg viewBox="0 0 24 24" fill="#0a2240" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span>30</span>
+              </div>
+              <div class="cal-day">31</div>
+            </div>
+          </div>
+
+          <a
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Anish+%26+Angel+Wedding+Reception&dates=20261230T130000Z/20261230T170000Z&details=Join+us+to+celebrate+the+Wedding+Reception+of+Anish+%26+Angel.&location=MS+Mahal%2C+Valliyur"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="add-to-calendar-link"
+          >
+            Add to Calendar
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Wedding Reception Venue (Map) -->
+      <section class="venue-section" aria-label="Wedding Reception Venue Map">
+        <h3 class="section-heading-dark">WEDDING RECEPTION VENUE</h3>
+        <p class="venue-subtext">M.S Mahal, Vallioor</p>
+
+        <div class="map-wrapper">
+          <iframe
+            title="M.S Mahal, Vallioor Map"
+            src="https://maps.google.com/maps?q=M.S%20Mahal,%20Vallioor&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="map-actions">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=M.S+Mahal+Vallioor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link-btn"
+          >
+            Open in Maps &#8599;
+          </a>
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=M.S+Mahal+Vallioor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="map-link-btn"
+          >
+            Get directions &#10148;
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. Guestbook Section -->
+      <section class="guestbook-card" aria-label="Guestbook">
+        <h3 class="section-heading-dark">GUESTBOOK</h3>
+
+        <form id="guestbook-form" class="guestbook-form">
+          <input
+            type="text"
+            id="guest-name"
+            class="gb-input"
+            placeholder="Enter your name*"
+            required
+          />
+          <textarea
+            id="guest-wishes"
+            class="gb-textarea"
+            placeholder="Enter your wishes*"
+            required
+          ></textarea>
+          <div class="gb-actions">
+            <button
+              type="button"
+              id="magic-wish-btn"
+              class="magic-btn"
+              title="Generate a sweet wedding wish"
+              aria-label="Generate a sweet wedding wish"
+            >
+              &#10024;
+            </button>
+            <button type="submit" class="send-wishes-btn">SEND WISHES</button>
+          </div>
+        </form>
+
+        <div id="wishes-list" class="wishes-list" aria-live="polite"></div>
+      </section>
+
+      <!-- 7. Footer -->
+      <footer class="invitation-footer">
+        <div class="compliments-block">
+          <p class="compliments-label">Best compliments from</p>
+          <p class="compliments-names">
+            R. Shobika (Dartagg, Chennai)<br />
+            R. Sruthika (TCS, Bangalore)
+          </p>
+        </div>
+
+        <svg class="footer-floral" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <line x1="10" y1="30" x2="42" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+          <line x1="78" y1="30" x2="110" y2="30" stroke="#cbd5e1" stroke-width="1"/>
+          <circle cx="60" cy="30" r="12" fill="#3a669c" opacity="0.9"/>
+          <circle cx="50" cy="24" r="9" fill="#4f7eb8" opacity="0.9"/>
+          <circle cx="70" cy="24" r="9" fill="#6896cf" opacity="0.9"/>
+          <circle cx="60" cy="30" r="3.5" fill="#ffffff" opacity="0.9"/>
+        </svg>
+        <p class="footer-message">
+          Your presence would be the greatest gift we could receive.
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      // 1. Cover Page -> Invitation Page Transition with Sparkle & Petal Burst
+      const coverPage = document.getElementById('cover-page');
+      const invitationPage = document.getElementById('invitation-page');
+      const openBtn = document.getElementById('open-invitation-btn');
+      const canvas = document.getElementById('celebration-canvas');
+
+      function launchCelebrationBurst() {
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        canvas.style.display = 'block';
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const petalColors = [
+          '#3a6aa8', // Deep hydrangea blue
+          '#6896cf', // Mid hydrangea blue
+          '#9cc0eb', // Soft sky blue
+          '#fbf9f5', // Warm ivory blossom
+          '#ffffff', // Pure white petal
+          '#7d94a3'  // Delicate sage/eucalyptus
+        ];
+
+        const centerX = canvas.width / 2;
+        const centerY = canvas.height / 2;
+
+        // Spawn a lush outward bloom of petals, blossoms, and leaves
+        function createFloralBloom(cx, cy, count) {
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 1.2 + Math.random() * 5.2;
+            const typeRoll = Math.random();
+            const type = typeRoll < 0.6 ? 'petal' : (typeRoll < 0.85 ? 'blossom' : 'leaf');
+
+            particles.push({
+              x: cx + (Math.random() - 0.5) * 24,
+              y: cy + (Math.random() - 0.5) * 24,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - 1.5,
+              size: type === 'blossom' ? (6 + Math.random() * 5) : (5 + Math.random() * 6),
+              color: type === 'leaf'
+                ? '#7d94a3'
+                : (type === 'blossom'
+                  ? (Math.random() > 0.4 ? '#fbf9f5' : '#9cc0eb')
+                  : petalColors[Math.floor(Math.random() * 5)]),
+              rotation: Math.random() * Math.PI * 2,
+              rotSpeed: (Math.random() - 0.5) * 0.08,
+              swayPhase: Math.random() * Math.PI * 2,
+              swaySpeed: 0.03 + Math.random() * 0.03,
+              alpha: 1,
+              decay: 0.007 + Math.random() * 0.006,
+              type: type
+            });
+          }
+        }
+
+        createFloralBloom(centerX, centerY, 75);
+        setTimeout(function () {
+          createFloralBloom(centerX, centerY - 40, 45);
+        }, 120);
+
+        const startTime = performance.now();
+        const duration = 2400;
+
+        function drawParticle(p) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+
+          if (p.type === 'petal') {
+            // Soft rounded hydrangea petal
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size);
+            ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.5, p.size * 0.9, p.size * 0.6, 0, p.size * 0.8);
+            ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.6, -p.size * 0.9, -p.size * 0.5, 0, -p.size);
+            ctx.fill();
+          } else if (p.type === 'leaf') {
+            // Delicate sage/eucalyptus leaf
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 0.45, p.size * 1.15, 0, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // 4-petal mini hydrangea blossom
+            for (let j = 0; j < 4; j++) {
+              ctx.save();
+              ctx.rotate((Math.PI / 2) * j);
+              ctx.beginPath();
+              ctx.ellipse(0, -p.size * 0.45, p.size * 0.36, p.size * 0.48, 0, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.18, 0, Math.PI * 2);
+            ctx.fillStyle = '#e5b842';
+            ctx.fill();
+          }
+
+          ctx.restore();
+        }
+
+        function animate(now) {
+          const elapsed = now - startTime;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+
+            // Gentle air drag, soft downward float, and horizontal sway
+            p.vx *= 0.975;
+            p.vy *= 0.975;
+            p.vy += 0.055;
+            p.swayPhase += p.swaySpeed;
+
+            p.x += p.vx + Math.sin(p.swayPhase) * 0.65;
+            p.y += p.vy;
+            p.rotation += p.rotSpeed;
+            p.alpha -= p.decay;
+
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            drawParticle(p);
+          }
+
+          if (elapsed < duration && particles.length > 0) {
+            requestAnimationFrame(animate);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            canvas.style.display = 'none';
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      if (openBtn && coverPage && invitationPage) {
+        openBtn.addEventListener('click', function () {
+          launchCelebrationBurst();
+
+          setTimeout(function () {
+            coverPage.classList.add('fade-out');
+            setTimeout(function () {
+              coverPage.classList.add('hidden-page');
+              invitationPage.classList.add('active-page');
+              window.scrollTo({ top: 0, behavior: 'instant' });
+            }, 400);
+          }, 700);
+        });
+      }
+
+      // 2. Live Countdown to December 30, 2026 10:00 AM IST
+      function updateCountdown() {
+        const countdownEl = document.getElementById('reception-countdown');
+        if (!countdownEl) return;
+
+        const targetDate = new Date('2026-12-30T10:00:00+05:30').getTime();
+        const now = new Date().getTime();
+        const diff = Math.max(0, targetDate - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+        countdownEl.textContent = `${days} days ${hours} hours ${mins} min ${secs} sec`;
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 3. Guestbook Magic Wand & Form Submission
+      const magicBtn = document.getElementById('magic-wish-btn');
+      const wishesInput = document.getElementById('guest-wishes');
+      const nameInput = document.getElementById('guest-name');
+      const guestbookForm = document.getElementById('guestbook-form');
+      const wishesList = document.getElementById('wishes-list');
+
+      const sampleWishes = [
+        'Wishing Anish and Angel a lifetime of love, joy, and God’s abundant blessings!',
+        'May your marriage be filled with endless laughter, faith, and beautiful memories together.',
+        'Congratulations to a wonderful couple! Wishing you both a blessed and happy married life.',
+        'May God’s grace guide your new journey together as husband and wife. Happy Wedding!'
+      ];
+
+      if (magicBtn && wishesInput) {
+        magicBtn.addEventListener('click', function () {
+          const randomWish = sampleWishes[Math.floor(Math.random() * sampleWishes.length)];
+          wishesInput.value = randomWish;
+        });
+      }
+
+      if (guestbookForm && nameInput && wishesInput && wishesList) {
+        guestbookForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const name = nameInput.value.trim();
+          const wish = wishesInput.value.trim();
+
+          if (!name || !wish) return;
+
+          const wishItem = document.createElement('div');
+          wishItem.className = 'wish-item';
+
+          const authorEl = document.createElement('div');
+          authorEl.className = 'wish-author';
+          authorEl.textContent = name;
+
+          const textEl = document.createElement('div');
+          textEl.className = 'wish-text';
+          textEl.textContent = wish;
+
+          wishItem.appendChild(authorEl);
+          wishItem.appendChild(textEl);
+          wishesList.prepend(wishItem);
+
+          nameInput.value = '';
+          wishesInput.value = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
